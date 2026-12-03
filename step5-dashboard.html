@@ -136,9 +136,312 @@ window.GEO = {"world":{"lon":[180.0,179.85,179.79,179.75,179.62,179.56,179.57,17
     .grid { grid-template-columns: 1fr; }
     #globe { height: 440px; }
   }
+
+  .tabs { display: flex; gap: 26px; max-width: 1760px; margin: 0 auto; padding: 12px 20px 0; }
+  .tabs button { border: 0; border-bottom: 2px solid transparent; background: none; min-width: 0; padding: 4px 0 6px;
+    font-size: 15px; color: var(--ink2); }
+  .tabs button[aria-selected="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink); }
+  #tab-par iframe { display: block; width: 100%; height: calc(100vh - 48px); border: 0; }
+  #tab-par[hidden] { display: none; }
+  /* 시뮬레이터는 숨겨도 폭을 유지해야 그래프 크기가 맞음 */
+  #tab-sim[hidden] { display: block; visibility: hidden; height: 0; overflow: hidden; }
+  .grid > section { min-width: 0; }
+  body.shot .tabs { display: none; }
 </style>
 </head>
 <body>
+<div class="tabs" role="tablist">
+  <button role="tab" id="btn-sim" aria-controls="tab-sim" aria-selected="true">시뮬레이터</button>
+  <button role="tab" id="btn-par" aria-controls="tab-par" aria-selected="false">파라미터와 근거</button>
+</div>
+<div id="tab-par" role="tabpanel" aria-labelledby="btn-par" hidden><iframe title="파라미터와 근거" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Step 5 파라미터와 근거&lt;/title&gt;
+&lt;meta name=&quot;description&quot; content=&quot;DSTAC S4 TD Step 5 시뮬레이션 파라미터 구조, 지금 쓰는 값과 근거&quot;&gt;
+&lt;style&gt;
+  @page { size: A4 landscape; margin: 11mm 12mm 10mm; }
+  :root { --ink: #1d1d1f; --ink2: #55555a; --ink3: #8a8a90; --rule: #1d1d1f; --hair: #d0d0d5; --req: #d4581f; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--ink);
+    font-family: &quot;Malgun Gothic&quot;, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 18px 20px 24px; }
+  h1 { font-size: 19px; margin: 0 0 4px; }
+  .meta { color: var(--ink2); font-size: 12.5px; margin: 0 0 10px; }
+  h2 { font-size: 15px; margin: 0 0 4px; }
+  .note { color: var(--ink2); font-size: 12.5px; margin: 0 0 8px; line-height: 1.55; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 12.5px; color: var(--ink2); margin: 0 0 6px; }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  svg#g { width: 100%; height: auto; display: block; }
+  svg text { font-family: &quot;Malgun Gothic&quot;, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif; }
+  .node rect { fill: #fff; stroke: var(--ink); stroke-width: 0.9; }
+  .node.assume rect { stroke-dasharray: 4 3; }
+  .node.req rect { stroke: var(--req); stroke-width: 1.6; }
+  .node.calc rect { fill: #f5f5f3; stroke: #b9b9bf; }
+  .node.out rect { fill: #fff; stroke: var(--ink); stroke-width: 1.4; }
+  .node .t1 { font-size: 13px; fill: var(--ink); font-weight: 700; }
+  .node .t2 { font-size: 12px; fill: var(--ink); }
+  .node .t3 { font-size: 11px; fill: var(--ink2); }
+  .node .rq { font-size: 11px; fill: var(--req); }
+  .edge { fill: none; stroke: #a9a9ae; stroke-width: 1.1; }
+  .colhead { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  .grouphead { font-size: 11.5px; fill: var(--ink2); }
+  svg.dim .edge { stroke: #e4e4e7; }
+  svg.dim .node { opacity: 0.35; }
+  svg.dim .edge.on { stroke: var(--ink); stroke-width: 1.6; }
+  svg.dim .node.on { opacity: 1; }
+  .node { cursor: default; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.5; margin-top: 4px; }
+  thead th { text-align: left; font-weight: 700; padding: 6px 7px; vertical-align: bottom;
+    border-top: 1.4px solid var(--rule); border-bottom: 0.7px solid var(--rule); }
+  tbody td { padding: 6px 7px; vertical-align: top; word-break: keep-all; border-top: 0.5px solid #ececef; }
+  tbody tr.grp td { font-weight: 700; color: var(--ink); padding-top: 10px; border-top: 0.7px solid var(--hair); }
+  tbody tr:last-child td { border-bottom: 1.4px solid var(--rule); }
+  td.req { color: var(--req); }
+  td.num { font-variant-numeric: tabular-nums; }
+  .src { color: var(--ink2); }
+  .foot { color: var(--ink2); font-size: 12px; margin-top: 8px; line-height: 1.55; }
+  section + section { margin-top: 22px; }
+  @media print {
+    .wrap { max-width: none; padding: 0; }
+    section.tbl { break-before: page; }
+    svg#g { width: auto; height: 150mm; margin: 0 auto; }
+    .note, .legend { font-size: 11px; }
+    table { font-size: 9.3px; line-height: 1.32; }
+    tbody td, thead th { padding: 1.9px 5px; }
+    tr.grp { break-after: avoid; }
+    tbody tr.grp td { padding-top: 5px; }
+  }
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .scroll svg#g { min-width: 960px; }
+  .scroll table { min-width: 860px; }
+  .filter { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: var(--ink2); margin: 2px 0 6px; }
+  .filter select { font: inherit; color: var(--ink); border: 0.8px solid #b9b9bf; background: #fff; padding: 3px 6px; }
+  ol.plain, ul.plain { margin: 4px 0 10px; padding-left: 20px; font-size: 13.5px; line-height: 1.65; }
+  ol.plain li, ul.plain li { margin-bottom: 4px; word-break: keep-all; }
+  h3 { font-size: 14px; margin: 12px 0 2px; }
+  @media print { .filter { display: none; } .scroll { overflow: visible; } .scroll svg#g, .scroll table { min-width: 0; } section.how { break-before: page; } }
+  @media (max-width: 640px) { .wrap { padding: 14px 16px 20px; } h1 { font-size: 17px; } }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+  &lt;h1&gt;Step 5 시뮬레이션 파라미터와 근거&lt;/h1&gt;
+  &lt;div class=&quot;meta&quot;&gt;DSTAC S4 TD · 시뮬레이션 담당 박연진 · 2026년 12월 1일 (곽민호 · 이규연 · 최지훈 · 임성현 답변 반영) · 값은 모두 step5/config.yaml 한 곳에서 관리&lt;/div&gt;
+
+  &lt;section&gt;
+    &lt;h2&gt;1. 파라미터 관계&lt;/h2&gt;
+    &lt;p class=&quot;note&quot;&gt;왼쪽 입력값이 세 갈래로 계산되어 접근 판정에서 만나고, 오른쪽 결과 지표가 된다. 시뮬레이션과 Step 6 입력이 모두 확정되었다.&lt;/p&gt;
+    &lt;div class=&quot;scroll&quot;&gt;&lt;svg id=&quot;g&quot; viewBox=&quot;0 0 1300 700&quot; role=&quot;img&quot; aria-label=&quot;시뮬레이션 파라미터 관계도&quot;&gt;&lt;/svg&gt;&lt;/div&gt;
+    &lt;p class=&quot;note&quot; style=&quot;margin-top:6px&quot;&gt;결과 지표는 보고서(기본, 쉬운 버전), 시뮬레이터 탭, Step 6 구성 비교(성현)에 쓰인다.&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;tbl&quot;&gt;
+    &lt;h2&gt;2. 지금 쓰는 값과 남은 데이터&lt;/h2&gt;
+    &lt;p class=&quot;note&quot;&gt;영향 열은 그 값 하나만 바꿔 다시 계산한 결과다. 따로 적지 않은 값은 기준 지점(북위 38°, 동경 127°), 띠 모델, 중경사 44° 구성의 평균 재방문이며 현재 값은 25.4분이다.&lt;/p&gt;
+    &lt;label class=&quot;filter&quot;&gt;자료를 준 담당자별로 보기 &lt;select id=&quot;who&quot;&gt;
+      &lt;option value=&quot;&quot;&gt;전체&lt;/option&gt;
+      &lt;option&gt;민호&lt;/option&gt;&lt;option&gt;지훈&lt;/option&gt;&lt;option&gt;규연&lt;/option&gt;&lt;option&gt;성현&lt;/option&gt;
+    &lt;/select&gt;&lt;/label&gt;
+    &lt;div class=&quot;scroll&quot;&gt;&lt;table id=&quot;tbl&quot;&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;width:120px&quot;&gt;파라미터&lt;/th&gt;&lt;th style=&quot;width:150px&quot;&gt;지금 쓰는 값&lt;/th&gt;&lt;th style=&quot;width:190px&quot;&gt;근거 &lt;span class=&quot;src&quot;&gt;(구분)&lt;/span&gt;&lt;/th&gt;&lt;th style=&quot;width:220px&quot;&gt;상태 &lt;span class=&quot;src&quot;&gt;(남은 값은 담당, 우선)&lt;/span&gt;&lt;/th&gt;&lt;th&gt;결과 영향&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr class=&quot;grp&quot;&gt;&lt;td colspan=&quot;5&quot;&gt;궤도와 배치&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;고도 h&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;500 km (비교 350, 600)&lt;/td&gt;&lt;td&gt;세션 자료 예시 · Capella 대표 500 km · ICEYE 500-700 km &lt;span class=&quot;src&quot;&gt;(자료, 민호)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;확정&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;SSO 350 km 92.5분, 600 km 61.1분 (500 km 67.6분)&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;경사각 i&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;SSO 97.4°, 중경사 37-60°&lt;/td&gt;&lt;td&gt;SSO는 J2 식으로 계산, 중경사는 비교 변수 &lt;span class=&quot;src&quot;&gt;(계산, 가정)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;없음&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;핵심 변수. 한반도 89개 지점 중앙값 SSO 70.0분, 44° 25.5분&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;위성 수 t&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;40기&lt;/td&gt;&lt;td&gt;국방 초소형위성 사업 목표 &lt;span class=&quot;src&quot;&gt;(자료)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;없음&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;40° 기준 16→24기 1기당 5.0분, 40→48기 1기당 1.1분 단축&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;궤도면 수 p&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;8개 (비교 4, 5, 10, 20)&lt;/td&gt;&lt;td&gt;가정&lt;/td&gt;&lt;td&gt;없음&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;평균은 2분 안쪽 변화. 최대 공백은 40°에서 68.2-395.5분&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;위상 계수 f&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;1 (비교 0부터 p−1)&lt;/td&gt;&lt;td&gt;가정&lt;/td&gt;&lt;td&gt;없음&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;SSO 8면 f = 2에서 7일간 촬영 0회&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr class=&quot;grp&quot;&gt;&lt;td colspan=&quot;5&quot;&gt;촬영 조건&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;입사각 범위&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;30-50° (1,800 MHz Gen5급 가정)&lt;/td&gt;&lt;td&gt;ICEYE Gen5가 해상도를 공개한 범위 (30° 16.7 cm · 50° 10.9 cm) &lt;span class=&quot;src&quot;&gt;(공식, 지훈 · 규연)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;확정&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;주 결과&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;최대 입사각 민감도&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;45° · 34.27°&lt;/td&gt;&lt;td&gt;ICEYE 상용 API 10-45° &lt;span class=&quot;src&quot;&gt;(공식)&lt;/span&gt; · X2 안테나 1.28 m² 면적 경계 &lt;span class=&quot;src&quot;&gt;(계산, 규연)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;확정&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;44° 격자 중앙값 45° 38.0분 · 34.27° 150.4분 (50° 25.5분)&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;50° 안테나 조건&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;2.79 m² 필요 (500 km)&lt;/td&gt;&lt;td&gt;규연 계산 · Capella 반사판 약 8 m²가 이 조건을 넘음 &lt;span class=&quot;src&quot;&gt;(계산, 민호 제원표)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;확정&lt;/td&gt;&lt;td&gt;30-50° 근거 보강&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;좌우 관측&lt;/td&gt;&lt;td&gt;좌우 모두 가능 · 한 번에 한쪽&lt;/td&gt;&lt;td&gt;ICEYE API lookSide LEFT, RIGHT, ANY &lt;span class=&quot;src&quot;&gt;(공식, 규연)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;확정&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;한쪽만이면 44° 38.8분 (기준 지점)&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;앞뒤 허용 거리&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;40 km (하한 35 km)&lt;/td&gt;&lt;td&gt;스포트라이트 조향 범위 가정&lt;/td&gt;&lt;td&gt;필요 없음&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;20-80 km에서 25.4분 그대로&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;접근폭 W&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;400 km&lt;/td&gt;&lt;td&gt;ICEYE Gen4 관측 범위 &lt;span class=&quot;src&quot;&gt;(공개 사양)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;필요 없음 (단순 모델 비교용)&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;단순 모델 SSO 200 km 180.0분, 1,000 km 36.0분&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr class=&quot;grp&quot;&gt;&lt;td colspan=&quot;5&quot;&gt;평가&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;평가 지점&lt;/td&gt;&lt;td&gt;한반도 격자 89개, 도시 10곳&lt;/td&gt;&lt;td&gt;0.5° 격자와 Natural Earth 국경 &lt;span class=&quot;src&quot;&gt;(자료)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;없음&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;최적 경사각: 기준 지점 한 곳 42°, 한반도 격자 44°&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;기간과 간격&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;7일, 10초&lt;/td&gt;&lt;td&gt;가정. 지상궤적 반복 약 5일보다 길게&lt;/td&gt;&lt;td&gt;없음&lt;/td&gt;&lt;td&gt;최대 공백은 경향으로 해석&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;물리 상수&lt;/td&gt;&lt;td&gt;μ, R&lt;sub&gt;E&lt;/sub&gt;, J2, ω&lt;sub&gt;E&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;표준값, Vallado &lt;span class=&quot;src&quot;&gt;(표준값)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;없음&lt;/td&gt;&lt;td&gt;바꾸지 않음&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr class=&quot;grp&quot;&gt;&lt;td colspan=&quot;5&quot;&gt;Step 6 감시 효용&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;노출 시간 T&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;5-240분 곡선&lt;/td&gt;&lt;td&gt;공개 실측 자료 없음 · 특정 값 가정 없이 곡선 제시 &lt;span class=&quot;src&quot;&gt;(결정)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;확정&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;44° 관측 확률 30분 73.5 %, 60분 96.7 % (격자 중앙값)&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;비교 지표&lt;/td&gt;&lt;td&gt;관측 확률 P&lt;sub&gt;obs&lt;/sub&gt;(T)&lt;/td&gt;&lt;td&gt;공백 분포를 그대로 반영 &lt;span class=&quot;src&quot;&gt;(결정)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;확정&lt;/td&gt;&lt;td&gt;효용 U = P&lt;sub&gt;obs&lt;/sub&gt;(T) × P&lt;sub&gt;id&lt;/sub&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;판독 수준별 필요 해상도&lt;/td&gt;&lt;td&gt;탐지 2.5 · 인식 1.2 · 식별 0.4 m (민감도 0.2 m)&lt;/td&gt;&lt;td&gt;Radar NIIRS 3 · 5 · 7등급 &lt;span class=&quot;src&quot;&gt;(공개 자료, 성현)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;확정&lt;/td&gt;&lt;td&gt;P&lt;sub&gt;id&lt;/sub&gt; = 만족 1, 미만 0&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;구성 A · C&lt;/td&gt;&lt;td&gt;A 대형 5기 (0.3 m) · C 대형 2 + 초소형 25&lt;/td&gt;&lt;td&gt;예산 1조 4,223억 원 기준 &lt;span class=&quot;src&quot;&gt;(공개 자료, 성현) · 배분과 A 해상도는 가정&lt;/span&gt;&lt;/td&gt;&lt;td&gt;확정&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;효용 30분: 탐지·인식 B 73.5 · C 50.3 · A 15.0 % / 식별 A 15.0 · C 6.9 · B 0 %&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr class=&quot;grp&quot;&gt;&lt;td colspan=&quot;5&quot;&gt;검증과 보고용&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;손계산 대조&lt;/td&gt;&lt;td&gt;SSO 93.4분 (시뮬 90.0분, −3.6 %)&lt;/td&gt;&lt;td&gt;세션 자료 식으로 직접 계산 &lt;span class=&quot;src&quot;&gt;(계산)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;완료 (40° 손계산은 제외)&lt;/td&gt;&lt;td&gt;코드 검증&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;벤치마크 궤도&lt;/td&gt;&lt;td&gt;고도 · 입사각 · 안테나 · 대역폭&lt;/td&gt;&lt;td&gt;ICEYE · Capella · Umbra 공개 제원 &lt;span class=&quot;src&quot;&gt;(공식, 민호)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;경사각만 선택 (민호, 3)&lt;/td&gt;&lt;td&gt;44° 결론과 실제 운용 궤도 비교&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;&lt;/div&gt;
+    &lt;p class=&quot;foot&quot;&gt;남은 값은 민호의 선택 항목(벤치마크 경사각)뿐이다. Step 6 결과는 결과보고서 3.9절과 docs/step5-parameter-status.pdf 5절에 있다. 가상 군집 시뮬레이션이며 실제 군 체계 성능이 아님. 공개 자료만 사용.&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;how&quot;&gt;
+    &lt;h2&gt;3. 반영 현황&lt;/h2&gt;
+    &lt;ol class=&quot;plain&quot;&gt;
+      &lt;li&gt;네 사람(민호, 규연, 지훈, 성현)의 답변을 모두 반영하였다. 남은 것은 민호의 선택 항목인 ICEYE · Capella 궤도 경사각뿐이다.&lt;/li&gt;
+      &lt;li&gt;Step 6 감시 효용: 30분 노출 기준 탐지 · 인식은 B 초소형 73.5 % · C 혼합 50.3 % · A 대형 15.0 %, 식별(0.4 m)은 A 15.0 % · C 6.9 % · B 0 %.&lt;/li&gt;
+    &lt;/ol&gt;
+    &lt;h3&gt;확정되어 더 받지 않는 값&lt;/h3&gt;
+    &lt;ul class=&quot;plain&quot;&gt;
+      &lt;li&gt;입사각 30-50° (ICEYE Gen5 공개 성능 범위) · 민감도 45°, 34.27° (규연, 지훈)&lt;/li&gt;
+      &lt;li&gt;좌우 관측 가능 (ICEYE API, 규연) · 고도 500 km (민호 자료)&lt;/li&gt;
+      &lt;li&gt;노출 시간 T: 특정 값 없이 5-240분 곡선으로 제시&lt;/li&gt;
+      &lt;li&gt;판독 수준별 필요 해상도 탐지 2.5 · 인식 1.2 · 식별 0.4 m (Radar NIIRS) · 구성 A 대형 5기 · C 대형 2 + 초소형 25 (예산 1조 4,223억 원 기준, 성현)&lt;/li&gt;
+      &lt;li&gt;제외: 40° 손계산 · 접근폭 400 km 정의 · 스포트라이트 각도 Δθ · 표적 유형 분류(판독 수준으로 대체)&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+const svg = document.getElementById(&quot;g&quot;), NS = &quot;http://www.w3.org/2000/svg&quot;;
+const INK = &quot;#1d1d1f&quot;, INK2 = &quot;#55555a&quot;, REQ = &quot;#d4581f&quot;, LINE = &quot;#6e6e73&quot;;
+const el = (tag, a, parent = svg) =&gt; { const e = document.createElementNS(NS, tag);
+  for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; };
+const txt = (x, y, s, a = {}) =&gt; { const t = el(&quot;text&quot;, { x, y, ...a }); t.textContent = s; return t; };
+
+const defs = el(&quot;defs&quot;, {});
+const mk = el(&quot;marker&quot;, { id: &quot;ar&quot;, viewBox: &quot;0 0 10 10&quot;, refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: &quot;auto&quot; }, defs);
+el(&quot;path&quot;, { d: &quot;M0,0 L10,5 L0,10 z&quot;, fill: LINE }, mk);
+
+// 열 위치
+const C1 = { x: 10, w: 330 }, C2 = { x: 400, w: 240 }, C3 = { x: 700, w: 230 }, C4 = { x: 990, w: 300 };
+txt(C1.x, 16, &quot;입력&quot;, { &quot;font-size&quot;: 14, &quot;font-weight&quot;: 700, fill: INK });
+txt(C2.x, 16, &quot;계산&quot;, { &quot;font-size&quot;: 14, &quot;font-weight&quot;: 700, fill: INK });
+txt(C3.x, 16, &quot;판정&quot;, { &quot;font-size&quot;: 14, &quot;font-weight&quot;: 700, fill: INK });
+txt(C4.x, 16, &quot;결과 지표&quot;, { &quot;font-size&quot;: 14, &quot;font-weight&quot;: 700, fill: INK });
+
+// 입력 묶음: 행마다 [이름, 값, 근거, 받을 값]
+const ROW = 40, HEAD = 28;
+function group(col, y, title, rows) {
+  const h = HEAD + rows.length * ROW + 4;
+  el(&quot;rect&quot;, { x: col.x, y, width: col.w, height: h, fill: &quot;#fff&quot;, stroke: INK, &quot;stroke-width&quot;: 1 });
+  el(&quot;rect&quot;, { x: col.x, y, width: col.w, height: HEAD - 4, fill: &quot;#f2f2f0&quot; });
+  el(&quot;line&quot;, { x1: col.x, x2: col.x + col.w, y1: y + HEAD - 4, y2: y + HEAD - 4, stroke: INK, &quot;stroke-width&quot;: 0.6 });
+  txt(col.x + 10, y + 17, title, { &quot;font-size&quot;: 13, &quot;font-weight&quot;: 700, fill: INK });
+  rows.forEach(([n, v, src, rq], k) =&gt; {
+    const ry = y + HEAD + k * ROW;
+    if (k) el(&quot;line&quot;, { x1: col.x + 10, x2: col.x + col.w - 10, y1: ry, y2: ry, stroke: &quot;#e2e2e6&quot;, &quot;stroke-width&quot;: 0.8 });
+    txt(col.x + 10, ry + 17, n, { &quot;font-size&quot;: 13, fill: INK });
+    txt(col.x + col.w - 10, ry + 17, v, { &quot;font-size&quot;: 13, fill: INK, &quot;text-anchor&quot;: &quot;end&quot; });
+    txt(col.x + 10, ry + 33, src, { &quot;font-size&quot;: 11.5, fill: INK2 });
+    if (rq) txt(col.x + col.w - 10, ry + 33, rq, { &quot;font-size&quot;: 11.5, fill: REQ, &quot;text-anchor&quot;: &quot;end&quot; });
+  });
+  return { y, h, cy: y + h / 2, r: col.x + col.w };
+}
+// 계산·판정·결과 상자: 제목과 줄 목록
+function box(col, cy, title, lines, opt = {}) {
+  const h = opt.h || 30 + lines.length * 20 + 8, y = cy - h / 2;
+  el(&quot;rect&quot;, { x: col.x, y, width: col.w, height: h, fill: opt.fill || &quot;#f5f5f3&quot;, stroke: opt.stroke || &quot;#9c9ca1&quot;, &quot;stroke-width&quot;: opt.sw || 1 });
+  const ty = opt.h ? cy - (30 + lines.length * 20) / 2 + 18 : y + 22;
+  txt(col.x + 12, ty, title, { &quot;font-size&quot;: 14, &quot;font-weight&quot;: 700, fill: INK });
+  lines.forEach((s, k) =&gt; txt(col.x + 12, ty + 24 + k * 20, s, { &quot;font-size&quot;: 12.5, fill: k === lines.length - 1 &amp;&amp; opt.lastMuted ? INK2 : INK }));
+  return { y, h, cy, x: col.x, r: col.x + col.w };
+}
+function arrow(pts, label, lx, ly) {
+  el(&quot;path&quot;, { d: &quot;M&quot; + pts.map(p =&gt; p.join(&quot;,&quot;)).join(&quot; L&quot;), fill: &quot;none&quot;, stroke: LINE, &quot;stroke-width&quot;: 1.4, &quot;marker-end&quot;: &quot;url(#ar)&quot; });
+  if (label) txt(lx, ly, label, { &quot;font-size&quot;: 11.5, fill: INK2, &quot;text-anchor&quot;: &quot;middle&quot; });
+}
+
+// ---------- 입력 ----------
+const gOrb = group(C1, 30, &quot;궤도와 배치&quot;, [
+  [&quot;고도 h&quot;, &quot;500 km&quot;, &quot;세션 자료 · Capella 500 km (민호)&quot;, &quot;&quot;],
+  [&quot;경사각 i&quot;, &quot;SSO 97.4°, 37-60°&quot;, &quot;비교 변수, SSO는 계산&quot;, &quot;&quot;],
+  [&quot;위성 수 t&quot;, &quot;40기&quot;, &quot;사업 목표&quot;, &quot;&quot;],
+  [&quot;궤도면 수 p&quot;, &quot;8개&quot;, &quot;가정&quot;, &quot;&quot;],
+  [&quot;위상 계수 f&quot;, &quot;1&quot;, &quot;가정&quot;, &quot;&quot;],
+]);
+const gImg = group(C1, gOrb.y + gOrb.h + 18, &quot;촬영 조건&quot;, [
+  [&quot;최소 입사각&quot;, &quot;30°&quot;, &quot;Gen5 공개 성능 범위 하한&quot;, &quot;&quot;],
+  [&quot;최대 입사각&quot;, &quot;50°&quot;, &quot;Gen5 공개 성능 · 민감도 45°, 34.27°&quot;, &quot;&quot;],
+  [&quot;좌우 관측&quot;, &quot;양쪽&quot;, &quot;ICEYE API 확인 (규연)&quot;, &quot;&quot;],
+  [&quot;앞뒤 허용 거리&quot;, &quot;40 km&quot;, &quot;가정, 결과 영향 없음&quot;, &quot;&quot;],
+  [&quot;접근폭 W&quot;, &quot;400 km&quot;, &quot;ICEYE Gen4, 단순 모델만&quot;, &quot;&quot;],
+]);
+const gEva = group(C1, gImg.y + gImg.h + 18, &quot;평가 지점과 기간&quot;, [
+  [&quot;평가 지점&quot;, &quot;격자 89개, 도시 10곳&quot;, &quot;Natural Earth 국경&quot;, &quot;&quot;],
+  [&quot;기간과 간격&quot;, &quot;7일, 10초&quot;, &quot;가정&quot;, &quot;&quot;],
+]);
+const gT = group(C1, gEva.y + gEva.h + 18, &quot;Step 6 입력&quot;, [
+  [&quot;노출 시간 T&quot;, &quot;5-240분 곡선&quot;, &quot;특정 값 가정 없이 곡선 제시&quot;, &quot;&quot;],
+  [&quot;필요 해상도&quot;, &quot;2.5 · 1.2 · 0.4 m&quot;, &quot;Radar NIIRS (성현)&quot;, &quot;&quot;],
+  [&quot;구성 A · C&quot;, &quot;대형 5 · 대형 2 + 초소형 25&quot;, &quot;예산 1조 4,223억 (성현)&quot;, &quot;&quot;],
+]);
+
+// ---------- 계산 ----------
+const bOrb = box(C2, gOrb.cy, &quot;궤도 계산&quot;, [&quot;주기 94.6분 (500 km)&quot;, &quot;SSO 경사각 97.40°&quot;, &quot;Walker 배치: 위성별 시작 위치&quot;, &quot;J2로 궤도면 회전 반영&quot;, &quot;상수 μ, Rₑ, J2는 표준값&quot;], { lastMuted: true });
+const bBand = box(C2, gImg.cy, &quot;촬영 띠 거리&quot;, [&quot;직하점에서 옆으로&quot;, &quot;264.6-527.2 km&quot;, &quot;입사각 범위와 고도로 계산&quot;], { lastMuted: true });
+
+// ---------- 판정 ----------
+const jTop = bOrb.y, jBot = gEva.cy + 40;
+const bAcc = box(C3, (jTop + jBot) / 2, &quot;접근 판정&quot;, [
+  &quot;10초마다 40기 위치 계산&quot;,
+  &quot;지점이 위성 옆 띠 안에&quot;,
+  &quot;들어오면 접근&quot;,
+  &quot;&quot;,
+  &quot;모델: 띠(주 결과),&quot;,
+  &quot;단순, 고리(비교용)&quot;,
+  &quot;&quot;,
+  &quot;같은 위성이 5분 안에&quot;,
+  &quot;다시 보이면 한 패스&quot;,
+  &quot;→ 지점별 관측 구간 목록&quot;,
+], { h: jBot - jTop, fill: &quot;#fff&quot;, stroke: INK, sw: 1.2 });
+
+// ---------- 결과 ----------
+const rTop = bAcc.y, rows = [
+  [&quot;평균 재방문&quot;, &quot;44° 25.5분, SSO 70.0분&quot;],
+  [&quot;최대 공백&quot;, &quot;44° 72.3분, SSO 312.8분&quot;],
+  [&quot;30분 이하 지점 비율&quot;, &quot;44° 64.0 %, SSO 0 %&quot;],
+];
+const rH = HEAD + rows.length * ROW + 4;
+el(&quot;rect&quot;, { x: C4.x, y: rTop, width: C4.w, height: rH, fill: &quot;#fff&quot;, stroke: INK, &quot;stroke-width&quot;: 1.4 });
+el(&quot;rect&quot;, { x: C4.x, y: rTop, width: C4.w, height: HEAD - 4, fill: &quot;#f2f2f0&quot; });
+el(&quot;line&quot;, { x1: C4.x, x2: C4.x + C4.w, y1: rTop + HEAD - 4, y2: rTop + HEAD - 4, stroke: INK, &quot;stroke-width&quot;: 0.6 });
+txt(C4.x + 10, rTop + 17, &quot;결과 지표 (한반도 89개 지점 중앙값)&quot;, { &quot;font-size&quot;: 13, &quot;font-weight&quot;: 700, fill: INK });
+rows.forEach(([n, v], k) =&gt; { const ry = rTop + HEAD + k * ROW;
+  if (k) el(&quot;line&quot;, { x1: C4.x + 10, x2: C4.x + C4.w - 10, y1: ry, y2: ry, stroke: &quot;#e2e2e6&quot;, &quot;stroke-width&quot;: 0.8 });
+  txt(C4.x + 10, ry + 17, n, { &quot;font-size&quot;: 13, fill: INK });
+  txt(C4.x + 10, ry + 34, v, { &quot;font-size&quot;: 12, fill: INK2 }); });
+const rCy = rTop + rH / 2;
+const bP = box(C4, gT.cy, &quot;관측 확률과 감시 효용&quot;, [&quot;P_obs(T): T분 노출 표적이 찍힐 확률&quot;, &quot;효용 30분 탐지·인식 B 73.5 · C 50.3 · A 15.0 %&quot;, &quot;식별 0.4 m: A 15.0 · C 6.9 · B 0 %&quot;], { fill: &quot;#fff&quot;, stroke: INK, sw: 1.4 });
+
+// ---------- 화살표 (모두 직선) ----------
+arrow([[gOrb.r, gOrb.cy], [C2.x, gOrb.cy]]);
+arrow([[bOrb.r, bOrb.cy], [C3.x, bOrb.cy]], &quot;위성 위치&quot;, (bOrb.r + C3.x) / 2, bOrb.cy - 8);
+arrow([[gImg.r, gImg.cy], [C2.x, gImg.cy]]);
+arrow([[bBand.r, bBand.cy], [C3.x, bBand.cy]], &quot;띠 거리&quot;, (bBand.r + C3.x) / 2, bBand.cy - 8);
+arrow([[gEva.r, gEva.cy], [C3.x, gEva.cy]], &quot;지점, 시간&quot;, (C2.x + C2.w / 2), gEva.cy - 8);
+arrow([[C3.x + C3.w, rCy], [C4.x, rCy]], &quot;관측 구간&quot;, (C3.x + C3.w + C4.x) / 2, rCy - 8);
+const px = (C3.x + C3.w + C4.x) / 2;
+arrow([[C3.x + C3.w, bAcc.y + bAcc.h - 30], [px, bAcc.y + bAcc.h - 30], [px, bP.cy - 12], [C4.x, bP.cy - 12]]);
+arrow([[gT.r, gT.cy + 8], [C4.x, gT.cy + 8]], &quot;T · 필요 해상도 · 구성&quot;, (C2.x + C2.w / 2), gT.cy);
+// 고도는 띠 거리에도 쓰임: 짧은 주석
+txt(C2.x + C2.w / 2, bBand.y + bBand.h + 18, &quot;고도 h도 함께 쓰임&quot;, { &quot;font-size&quot;: 11.5, fill: INK2, &quot;text-anchor&quot;: &quot;middle&quot; });
+
+const bottom = gT.y + gT.h + 10;
+svg.setAttribute(&quot;viewBox&quot;, `0 0 1300 ${bottom}`);
+&lt;/script&gt;
+&lt;script&gt;
+// 담당자별로 표 행 거르기: 근거 열이나 상태 열에 이름이 있는 행만 보임
+document.getElementById(&quot;who&quot;).addEventListener(&quot;change&quot;, e =&gt; {
+  const q = e.target.value, rows = [...document.querySelectorAll(&quot;#tbl tbody tr&quot;)];
+  let grp = null, any = false;
+  const close = () =&gt; { if (grp) grp.style.display = any ? &quot;&quot; : &quot;none&quot;; };
+  rows.forEach(r =&gt; {
+    if (r.classList.contains(&quot;grp&quot;)) { close(); grp = r; any = false; return; }
+    const hit = !q || (r.children[2].textContent + r.children[3].textContent).includes(q);
+    r.style.display = hit ? &quot;&quot; : &quot;none&quot;; if (hit) any = true;
+  });
+  close();
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></div>
+<div id="tab-sim" role="tabpanel" aria-labelledby="btn-sim">
 <div class="wrap">
   <header>
     <h1>초소형 SAR 가상 군집 재방문 화면</h1>
@@ -149,6 +452,8 @@ window.GEO = {"world":{"lon":[180.0,179.85,179.79,179.75,179.62,179.56,179.57,17
   <div class="bar">
     <span class="group">구성</span>
     <div class="row">
+      <label>비교 구성 <select id="preset"><option value="B" selected>B 초소형 군집</option><option value="A">A 대형 5기</option><option value="C">C 대형 2 + 초소형 25</option></select></label>
+      <label>판독 수준 <select id="level"><option value="99" selected>탐지 · 인식 (2.5 m · 1.2 m)</option><option value="0.4">식별 (0.4 m)</option><option value="0.2">식별 엄격 (0.2 m)</option></select></label>
       <label>중경사 경사각 (°) <input type="number" id="inc" min="30" max="70" step="1" value="44"></label>
       <label>고도 (km) <select id="alt"><option>350</option><option selected>500</option><option>600</option></select></label>
       <label>위성 수 <select id="nsat"><option>16</option><option>24</option><option selected>40</option><option>48</option></select></label>
@@ -171,7 +476,7 @@ window.GEO = {"world":{"lon":[180.0,179.85,179.79,179.75,179.62,179.56,179.57,17
   <div class="grid">
     <section>
       <h2>3D 궤도 뷰</h2>
-      <p class="note">왼쪽 SSO, 오른쪽 중경사. 지구와 궤도 고도는 실제 비율이며, 끌어서 돌리면 두 뷰가 함께 돌아감.</p>
+      <p class="note">왼쪽 SSO, 오른쪽 중경사. 지구와 궤도 고도는 실제 비율이며, 끌어서 돌리면 두 뷰가 함께 돌아감. 큰 점은 대형 위성, 회색 점은 고른 판독 수준의 해상도를 내지 못하는 위성.</p>
       <div id="globe"></div>
       <div class="legend">
         <span><svg width="14" height="14"><circle cx="7" cy="7" r="3" fill="#7fa9e3"/></svg>위성 (궤도면마다 명도가 다름)</span>
@@ -193,20 +498,21 @@ window.GEO = {"world":{"lon":[180.0,179.85,179.79,179.75,179.62,179.56,179.57,17
   <h2 style="margin-top:12px">표적 통계</h2>
   <table>
     <thead>
-      <tr class="top"><th class="empty" colspan="3"></th><th colspan="4">7일 통계</th><th colspan="3">현재 시각 기준</th></tr>
+      <tr class="top"><th class="empty" colspan="3"></th><th colspan="5">7일 통계 (고른 판독 수준을 만족하는 위성만)</th><th colspan="3">현재 시각 기준</th></tr>
       <tr>
-        <th>구성</th><th>경사각 (°)</th><th>Walker t/p/f</th>
-        <th>관측 (회)</th><th>평균 재방문 (분)</th><th>공백 95 % (분)</th><th>최대 공백 (분)</th>
+        <th>구성</th><th>경사각 (°)</th><th>Walker t/p/f · 해상도</th>
+        <th>관측 (회)</th><th>평균 재방문 (분)</th><th>공백 95 % (분)</th><th>최대 공백 (분)</th><th>효용 U (30분 노출, %)</th>
         <th>24시간 관측 (회)</th><th>직전 관측 후 (분)</th><th>접근 중 (기)</th>
       </tr>
     </thead>
     <tbody id="stats"></tbody>
   </table>
-  <p class="defs">평균 재방문은 7일을 관측 구간 수로 나눈 값. 최대 공백은 연속한 두 관측 사이 간격의 최댓값. 통계는 10초 간격으로 계산하였고 같은 위성이 5분 안에 다시 보이면 한 패스로 셈.</p>
+  <p class="defs">평균 재방문은 7일을 관측 구간 수로 나눈 값. 최대 공백은 연속한 두 관측 사이 간격의 최댓값. 통계는 10초 간격으로 계산하였고 같은 위성이 5분 안에 다시 보이면 한 패스로 셈. 효용 U = 관측 확률 P<sub>obs</sub>(T) × 식별 확률 P<sub>id</sub>이며, P<sub>id</sub>는 위성 해상도가 판독 수준의 필요 해상도 이하면 1, 아니면 0.</p>
 
   <footer id="foot"></footer>
 </div>
 
+</div>
 <script>
 "use strict";
 const C = GEO.constants, BASE = GEO.baseline;
@@ -242,28 +548,51 @@ function centralAngles(cfg, alt) {
   const r = Re + alt, g = th => { th *= D2R; return th - Math.asin(Re / r * Math.sin(th)); };
   return [g(BASE.access.incidence_min_deg), g(BASE.access.incidence_max_deg)];
 }
+// 구성(parts)을 위성 목록으로 펼침. 위성마다 궤도 · 시작 위치 · 해상도 · 판독 수준 만족 여부
+function buildSats(cfg) {
+  const sats = [], planes = []; let pOff = 0;
+  cfg.parts.forEach((pt, k) => {
+    const o = orbit(cfg.alt, pt.inc), w = walker(pt.n, pt.p, pt.f, pt.inc), j0 = sats.length;
+    for (let j = 0; j < pt.n; j++)
+      sats.push({ o, raan: w.raan[j], u: w.u[j], plane: pOff + w.plane[j], part: k, res: pt.res, q: pt.res <= cfg.req, big: pt.res < 0.45 });
+    for (let q = 0; q < pt.p; q++) planes.push({ rep: j0 + q * (pt.n / pt.p), part: k });
+    pOff += pt.p;
+  });
+  return { sats, planes };
+}
 // 위성 단위벡터. eci=true 면 관성, 아니면 지구 고정
-function satVec(o, w, j, t, eci) {
-  const th = eci ? 0 : (C.omega_earth_rad_s * t + BASE.epoch_gmst_deg * D2R);
-  const O = w.raan[j] + o.dO * t - th, u = w.u[j] + o.du * t;
+function satVec(sat, t, eci) {
+  const o = sat.o, th = eci ? 0 : (C.omega_earth_rad_s * t + BASE.epoch_gmst_deg * D2R);
+  const O = sat.raan + o.dO * t - th, u = sat.u + o.du * t;
   const cO = Math.cos(O), sO = Math.sin(O), cu = Math.cos(u), su = Math.sin(u);
   return [cO * cu - sO * su * o.ci, sO * cu + cO * su * o.ci, su * o.si, cO, sO];
+}
+// 관측 확률 P_obs(T) = 1 − Σ max(0, 공백 − T) / 전체 (시작 전 · 종료 후 포함, step5_sim.p_obs 와 같음)
+function pObs(iv, Tmin) {
+  const total = DAYS * 1440;
+  if (!iv.length) return 0;
+  const m = iv.map(v => [v[0] / 60, v[1] / 60]), gaps = [m[0][0]];
+  for (let k = 1; k < m.length; k++) gaps.push(m[k][0] - m[k - 1][1]);
+  gaps.push(total - m[m.length - 1][1]);
+  return 1 - gaps.reduce((a, g) => a + Math.max(0, g - Tmin), 0) / total;
 }
 
 // ---------- 접근 판정과 통계 ----------
 function simulate(cfg) {
-  const o = orbit(cfg.alt, cfg.inc), w = walker(cfg.nsat, cfg.npl, cfg.phs, cfg.inc);
-  const [gmin, gmax] = centralAngles(cfg, cfg.alt), N = cfg.nsat;
+  const { sats, planes } = buildSats(cfg), N = sats.length, o0 = sats[0].o;
+  const [gmin, gmax] = centralAngles(cfg, cfg.alt);
   const la = TGT.lat * D2R, lo = TGT.lon * D2R;
   const tx = Math.cos(la) * Math.cos(lo), ty = Math.cos(la) * Math.sin(lo), tz = Math.sin(la);
-  const half = Math.max(BASE.access.along_track_half_km, 0.5 * o.v * Re / o.a * STEP) / Re;
+  const half = Math.max(BASE.access.along_track_half_km, 0.5 * o0.v * Re / o0.a * STEP) / Re;
   const cgmax = Math.cos(gmax), cgmin = Math.cos(gmin), band = cfg.model === "incidence_band";
   const merge = Math.floor(BASE.access.pass_merge_s / STEP);
   const anyA = new Uint8Array(NSTEP), raw24 = new Uint8Array(WSTEP * N), last = new Int32Array(N).fill(-1e9);
   for (let s = 0; s < NSTEP; s++) {
     const t = s * STEP;
     for (let j = 0; j < N; j++) {
-      const [x, y, z, cO, sO] = satVec(o, w, j, t, false);
+      const sat = sats[j];
+      if (!sat.q) continue;                       // 판독 수준을 만족하지 못하는 위성은 세지 않음
+      const [x, y, z, cO, sO] = satVec(sat, t, false), o = sat.o;
       const cg = tx * x + ty * y + tz * z;
       let hit;
       if (band) {
@@ -294,9 +623,10 @@ function simulate(cfg) {
   let wgap = null;
   for (let k = 1; k < win.length; k++) { const g = win[k][0] - win[k - 1][1];
     if (!wgap || g > wgap[1] - wgap[0]) wgap = [win[k - 1][1], win[k][0]]; }
-  return { cfg, o, w, gmin, gmax, raw24, iv, win, wgap,
+  return { cfg, sats, planes, gmin, gmax, raw24, iv, win, wgap,
     n: iv.length, mean: iv.length ? DAYS * 1440 / iv.length : Infinity,
-    p95: pct(0.95), max: sg.length ? sg[sg.length - 1] : Infinity };
+    p95: pct(0.95), max: sg.length ? sg[sg.length - 1] : Infinity,
+    pobs: Object.fromEntries([10, 30, 60, 120].map(T => [T, pObs(iv, T)])) };
 }
 
 // ---------- 그리기 도우미 ----------
@@ -319,8 +649,10 @@ function circleLL(g) {
 const fmt = (v, d = 1) => Number.isFinite(v) ? v.toFixed(d) : "관측 없음";
 const hms = t => { t = Math.round(t); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
   return `T+${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; };
-const label = key => key === "sso" ? `SSO ${RES.sso.cfg.inc.toFixed(1)}°` : `중경사 ${RES.mid.cfg.inc.toFixed(0)}°`;
-const accessing = (R, j, s0) => { const N = R.cfg.nsat;
+const PRESET_NAME = { B: "", A: "A 대형 ", C: "C 대형 " };
+const label = key => { const c = RES[key].cfg, pre = PRESET_NAME[c.preset];
+  return key === "sso" ? `${pre}SSO${pre ? "" : " " + c.inc.toFixed(1) + "°"}` : `${pre || "중경사 "}${c.inc.toFixed(0)}°`; };
+const accessing = (R, j, s0) => { const N = R.sats.length;
   for (let q = s0 - 3; q <= s0 + 3; q++) if (q >= 0 && q < WSTEP && R.raw24[q * N + j]) return true; return false; };
 
 const LAND = (() => { const L = GEO.world, x = [], y = [], z = [];
@@ -340,15 +672,20 @@ function rotZ(arr, th) { const c = Math.cos(th), s = Math.sin(th), x = [], y = [
 // ---------- 상태 ----------
 let RES = { sso: null, mid: null }, T = 0, playing = false, lastTs = 0;
 const cfgFor = key => {
-  const alt = +$("alt").value;
-  return { key, alt, inc: key === "sso" ? ssoInc(alt) : +$("inc").value, nsat: +$("nsat").value,
-    npl: +$("npl").value, phs: +$("phs").value, model: $("model").value, width: +$("width").value };
+  const alt = +$("alt").value, preset = $("preset").value, mid = +$("inc").value;
+  const inc = key === "sso" ? ssoInc(alt) : mid;
+  let parts;
+  if (preset === "A") parts = [{ n: 5, p: 5, f: 1, inc, res: 0.3 }];
+  else if (preset === "C") parts = [{ n: 2, p: 2, f: 1, inc, res: 0.3 }, { n: 25, p: 5, f: 1, inc: mid, res: 0.5 }];
+  else parts = [{ n: +$("nsat").value, p: +$("npl").value, f: +$("phs").value, inc, res: 0.5 }];
+  return { key, alt, inc, preset, parts, req: +$("level").value, model: $("model").value, width: +$("width").value };
 };
+const walkerText = c => c.parts.map(p => `${p.n}/${p.p}/${p.f} · ${p.res} m`).join(" + ");
 
 // ---------- 3D 뷰 ----------
 function sceneTraces(R, key, t, sceneId) {
   const eci = $("frame").value === "eci", th = C.omega_earth_rad_s * t + BASE.epoch_gmst_deg * D2R;
-  const o = R.o, w = R.w, N = R.cfg.nsat, P = R.cfg.npl, rr = o.a / Re, base = COL[key], tr = [];
+  const sats = R.sats, N = sats.length, P = R.planes.length, rr = sats[0].o.a / Re, base = COL[key], tr = [];
   const shade = p => lighten(base, 0.1 + 0.5 * p / Math.max(1, P - 1));
   tr.push({ type: "surface", scene: sceneId, ...SPHERE, showscale: false, hoverinfo: "skip",
     surfacecolor: SPHERE.z.map(r => r.map(() => 0)), colorscale: [[0, "#f4f3ef"], [1, "#f4f3ef"]],
@@ -364,25 +701,25 @@ function sceneTraces(R, key, t, sceneId) {
     ...ring(g), hoverinfo: "skip", line: { color: INK, width: 2 } });
   tr.push({ type: "scatter3d", scene: sceneId, mode: "markers", x: [tv[0]], y: [tv[1]], z: [tv[2]],
     hovertext: ["표적 북위 38°, 동경 127°"], hoverinfo: "text", marker: { size: 3, color: INK } });
-  for (let p = 0; p < P; p++) {
-    const j0 = p * (N / P), x = [], y = [], z = [];
+  R.planes.forEach((pl, p) => {
+    const sat = sats[pl.rep], o = sat.o, x = [], y = [], z = [];
     for (let k = 0; k <= 120; k++) {
       let v;
-      if (eci) { const O = w.raan[j0] + o.dO * t, u = k / 120 * 2 * Math.PI, cO = Math.cos(O), sO = Math.sin(O);
+      if (eci) { const O = sat.raan + o.dO * t, u = k / 120 * 2 * Math.PI, cO = Math.cos(O), sO = Math.sin(O);
         v = [cO * Math.cos(u) - sO * Math.sin(u) * o.ci, sO * Math.cos(u) + cO * Math.sin(u) * o.ci, Math.sin(u) * o.si]; }
-      else v = satVec(o, w, j0, t + (k / 120 - 0.5) * o.period * 60, false);   // 지구 고정: 앞뒤 반 바퀴 궤적
+      else v = satVec(sat, t + (k / 120 - 0.5) * o.period * 60, false);   // 지구 고정: 앞뒤 반 바퀴 궤적
       x.push(rr * v[0]); y.push(rr * v[1]); z.push(rr * v[2]);
     }
     tr.push({ type: "scatter3d", scene: sceneId, mode: "lines", x, y, z, hoverinfo: "skip",
-      line: { color: shade(p), width: 2 } });
-  }
+      line: { color: sat.q ? shade(p) : "#d4d4d8", width: sat.big ? 3 : 2 } });
+  });
   const sx = [], sy = [], sz = [], sc = [], ss = [], sl = [], lx = [], ly = [], lz = [], txt = [];
   const s0 = Math.floor(t / STEP), live = [];
   for (let j = 0; j < N; j++) {
-    const v = satVec(o, w, j, t, eci); sx.push(rr * v[0]); sy.push(rr * v[1]); sz.push(rr * v[2]);
+    const sat = sats[j], v = satVec(sat, t, eci); sx.push(rr * v[0]); sy.push(rr * v[1]); sz.push(rr * v[2]);
     const on = accessing(R, j, s0);
-    sc.push(on ? base : shade(w.plane[j])); ss.push(on ? 9 : 4); sl.push(on ? 2.5 : 0);
-    txt.push(`위성 ${j + 1}, 궤도면 ${w.plane[j] + 1}${on ? ", 접근 중" : ""}`);
+    sc.push(on ? base : (sat.q ? shade(sat.plane) : "#b9b9bf")); ss.push(on ? 10 : (sat.big ? 7 : 4)); sl.push(on ? 2.5 : 0);
+    txt.push(`${sat.big ? "대형" : "초소형"} 위성 ${j + 1} · 해상도 ${sat.res} m${sat.q ? "" : " · 판독 수준 미달"}${on ? " · 접근 중" : ""}`);
     if (on) { live.push(j); lx.push(rr * v[0], tv[0], null); ly.push(rr * v[1], tv[1], null); lz.push(rr * v[2], tv[2], null); }
   }
   tr.push({ type: "scatter3d", scene: sceneId, mode: "lines", x: lx, y: ly, z: lz, hoverinfo: "skip",
@@ -422,17 +759,17 @@ function mapTraces(t) {
   tr.push({ x: [TGT.lon], y: [TGT.lat], mode: "markers", marker: { size: 6, color: INK }, hovertext: ["표적"], hoverinfo: "text" });
   const ann = [];
   for (const key of ["sso", "mid"]) {
-    const R = RES[key], o = R.o, w = R.w, N = R.cfg.nsat, s0 = Math.floor(t / STEP);
+    const R = RES[key], N = R.sats.length, s0 = Math.floor(t / STEP);
     const tx = [], ty = [], px = [], py = [], pc = [], ps = [], lx = [], ly = [], ht = [];
     for (let j = 0; j < N; j++) {
       let prev = null;
       for (let k = 40; k >= 0; k--) { const tt = t - k * 30; if (tt < 0) continue;
-        const v = satVec(o, w, j, tt, false), [la, lo] = v2ll(v[0], v[1], v[2]);
+        const v = satVec(R.sats[j], tt, false), [la, lo] = v2ll(v[0], v[1], v[2]);
         if (prev !== null && Math.abs(lo - prev) > 180) { tx.push(null); ty.push(null); }
         tx.push(lo); ty.push(la); prev = lo; }
       tx.push(null); ty.push(null);
-      const v = satVec(o, w, j, t, false), [la, lo] = v2ll(v[0], v[1], v[2]), on = accessing(R, j, s0);
-      px.push(lo); py.push(la); pc.push(on ? COL[key] : "#ffffff"); ps.push(on ? 11 : 7);
+      const v = satVec(R.sats[j], t, false), [la, lo] = v2ll(v[0], v[1], v[2]), on = accessing(R, j, s0);
+      px.push(lo); py.push(la); pc.push(on ? COL[key] : "#ffffff"); ps.push(on ? 11 : (R.sats[j].big ? 10 : 7));
       ht.push(`${label(key)} 위성 ${j + 1}${on ? ", 접근 중" : ""}`);
       if (on) { lx.push(lo, TGT.lon, null); ly.push(la, TGT.lat, null); }
     }
@@ -486,9 +823,9 @@ function drawStats(t, live) {
     const prev = R.iv.filter(v => v[0] <= t), lastEnd = prev.length ? prev[prev.length - 1][1] : null;
     const inNow = prev.length && prev[prev.length - 1][1] > t;
     const since = inNow ? "관측 중" : (lastEnd === null ? "아직 없음" : ((t - lastEnd) / 60).toFixed(1));
-    h += `<tr><td><span class="key" style="background:${COL[key]}"></span>${key === "sso" ? "SSO" : "중경사"}</td>
-      <td>${c.inc.toFixed(1)}</td><td>${c.nsat}/${c.npl}/${c.phs}</td><td>${R.n}</td><td>${fmt(R.mean)}</td>
-      <td>${fmt(R.p95)}</td><td>${fmt(R.max)}</td><td>${R.win.length}</td><td>${since}</td><td>${live[key].length}</td></tr>`;
+    h += `<tr><td><span class="key" style="background:${COL[key]}"></span>${label(key)}</td>
+      <td>${c.inc.toFixed(1)}</td><td>${walkerText(c)}</td><td>${R.n}</td><td>${fmt(R.mean)}</td>
+      <td>${fmt(R.p95)}</td><td>${fmt(R.max)}</td><td>${(100 * R.pobs[30]).toFixed(1)}</td><td>${R.win.length}</td><td>${since}</td><td>${live[key].length}</td></tr>`;
   }
   $("stats").innerHTML = h;
 }
@@ -510,7 +847,7 @@ function render() {
 }
 function pickTime(spec) {   // URL t= 숫자(초) | access(3시간 뒤 첫 중경사 접근) | gap(SSO 24시간 최대 공백 가운데)
   if (spec === "gap" && RES.sso.wgap) return Math.round((RES.sso.wgap[0] + RES.sso.wgap[1]) / 2 / STEP) * STEP;
-  if (spec === "access") { const N = RES.mid.cfg.nsat;
+  if (spec === "access") { const N = RES.mid.sats.length;
     for (let s = 3 * 3600 / STEP; s < WSTEP; s++) for (let j = 0; j < N; j++) if (RES.mid.raw24[s * N + j]) return s * STEP; }
   return Number.isFinite(+spec) ? +spec : T;
 }
@@ -522,7 +859,9 @@ function recompute(after) {
     $("status").textContent = `계산 ${((performance.now() - t0) / 1000).toFixed(1)}초`;
     const c = RES.mid.cfg, m = c.model === "simple" ? `직하점 원 (접근폭 ${c.width} km, 표적 반경 ${c.width / 2} km 안이면 접근)` :
       `입사각 ${BASE.access.incidence_min_deg}-${BASE.access.incidence_max_deg}° 띠 (위성 옆 ${(RES.sso.gmin * Re).toFixed(0)}-${(RES.sso.gmax * Re).toFixed(0)} km, 앞뒤 ±${BASE.access.along_track_half_km} km 안이면 접근)`;
-    $("foot").textContent = `가정: 고도 ${c.alt} km 원궤도와 J2 영년 섭동, Walker ${c.nsat}/${c.npl}/${c.phs}, 접근 모델 ${m}, 시작 시각 그리니치 항성시 0°. ` +
+    const lv = $("level").selectedOptions[0].textContent;
+    const pre = c.preset === "B" ? "" : "구성 A · C는 임성현 정리(2026.12.01): 예산 1조 4,223억 원 기준, 대형 해상도 0.3 m와 C의 배분은 가정, 궤도면 배치는 연진 가정. ";
+    $("foot").textContent = `가정: 고도 ${c.alt} km 원궤도와 J2 영년 섭동, Walker ${walkerText(c)}, 판독 수준 ${lv} (Radar NIIRS), 접근 모델 ${m}, 시작 시각 그리니치 항성시 0°. ` + pre +
       "전력, 촬영 시간, 지상국 제약은 반영하지 않았음. 가상 군집 시뮬레이션이며 실제 군 체계 성능이 아님.";
     if (after) after();
     render();
@@ -541,6 +880,10 @@ function fillPhase() {
   $("phs").innerHTML = Array.from({ length: p }, (_, f) => `<option ${f === cur ? "selected" : ""}>${f}</option>`).join("");
 }
 
+function syncPreset() { const b = $("preset").value === "B";
+  for (const id of ["nsat", "npl", "phs"]) $(id).disabled = !b; }
+$("preset").onchange = () => { syncPreset(); recompute(); };
+$("level").onchange = () => recompute();
 $("nsat").onchange = () => { fillPlanes(); recompute(); };
 $("npl").onchange = () => { fillPhase(); recompute(); };
 for (const id of ["inc", "alt", "phs", "width"]) $(id).onchange = () => recompute();
@@ -568,13 +911,29 @@ window.addEventListener("resize", () => drawTimeline(T));
 
 // URL 옵션: ?inc=40&frame=eci&t=access&shot=1 (발표용 정지 장면)
 if (Q.has("inc")) $("inc").value = Q.get("inc");
+if (Q.has("preset")) $("preset").value = Q.get("preset");
+if (Q.has("level")) $("level").value = Q.get("level");
 if (Q.has("frame")) $("frame").value = Q.get("frame");
 if (Q.get("shot") === "1") document.body.classList.add("shot");
 fillPlanes();
+syncPreset();
 recompute(() => { if (Q.has("t")) T = pickTime(Q.get("t")); });
 setTimeout(syncCams, 800);
-window.__check = () => ({ sso: [RES.sso.cfg.inc, RES.sso.n, RES.sso.mean, RES.sso.max],
-  mid: [RES.mid.cfg.inc, RES.mid.n, RES.mid.mean, RES.mid.max], T });
+window.__check = () => ({ sso: [RES.sso.cfg.inc, RES.sso.n, RES.sso.mean, RES.sso.max, RES.sso.pobs[30]],
+  mid: [RES.mid.cfg.inc, RES.mid.n, RES.mid.mean, RES.mid.max, RES.mid.pobs[30]], T });
+</script>
+<script>
+// 탭 전환. 시뮬레이터로 돌아오면 숨어 있던 동안의 크기를 다시 맞춤
+function showTab(par) {
+  if (par && playing) $("play").click();
+  $("tab-par").hidden = !par; $("tab-sim").hidden = par;
+  $("btn-par").setAttribute("aria-selected", par); $("btn-sim").setAttribute("aria-selected", !par);
+  if (!par) window.dispatchEvent(new Event("resize"));
+}
+$("btn-sim").onclick = () => { history.replaceState(null, "", location.pathname + location.search); showTab(false); };
+$("btn-par").onclick = () => { history.replaceState(null, "", "#parameters"); showTab(true); };
+window.addEventListener("hashchange", () => showTab(location.hash === "#parameters"));
+if (location.hash === "#parameters") showTab(true);
 </script>
 </body>
 </html>
