@@ -218,82 +218,59 @@ window.GEO = {"world":{"lon":[180.0,179.85,179.79,179.75,179.62,179.56,179.57,17
   .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .scroll svg#g { min-width: 960px; }
   .scroll table { min-width: 860px; }
-  .filter { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: var(--ink2); margin: 2px 0 6px; }
-  .filter select { font: inherit; color: var(--ink); border: 0.8px solid #b9b9bf; background: #fff; padding: 3px 6px; }
   ol.plain, ul.plain { margin: 4px 0 10px; padding-left: 20px; font-size: 13.5px; line-height: 1.65; }
   ol.plain li, ul.plain li { margin-bottom: 4px; word-break: keep-all; }
   h3 { font-size: 14px; margin: 12px 0 2px; }
-  @media print { .filter { display: none; } .scroll { overflow: visible; } .scroll svg#g, .scroll table { min-width: 0; } section.how { break-before: page; } }
+  @media print { .scroll { overflow: visible; } .scroll svg#g, .scroll table { min-width: 0; } }
   @media (max-width: 640px) { .wrap { padding: 14px 16px 20px; } h1 { font-size: 17px; } }
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
 &lt;div class=&quot;wrap&quot;&gt;
   &lt;h1&gt;Step 5 시뮬레이션 파라미터와 근거&lt;/h1&gt;
-  &lt;div class=&quot;meta&quot;&gt;DSTAC S4 TD · 시뮬레이션 담당 박연진 · 2026년 12월 1일 (곽민호 · 이규연 · 최지훈 · 임성현 답변 반영) · 값은 모두 step5/config.yaml 한 곳에서 관리&lt;/div&gt;
+  &lt;div class=&quot;meta&quot;&gt;DSTAC S4 TD · 2026년 12월 · 공개 자료와 가정으로 만든 가상 군집&lt;/div&gt;
 
   &lt;section&gt;
     &lt;h2&gt;1. 파라미터 관계&lt;/h2&gt;
-    &lt;p class=&quot;note&quot;&gt;왼쪽 입력값이 세 갈래로 계산되어 접근 판정에서 만나고, 오른쪽 결과 지표가 된다. 시뮬레이션과 Step 6 입력이 모두 확정되었다.&lt;/p&gt;
+    &lt;p class=&quot;note&quot;&gt;왼쪽 입력값이 세 갈래로 계산되어 접근 판정에서 만나고, 오른쪽 결과 지표가 된다.&lt;/p&gt;
     &lt;div class=&quot;scroll&quot;&gt;&lt;svg id=&quot;g&quot; viewBox=&quot;0 0 1300 700&quot; role=&quot;img&quot; aria-label=&quot;시뮬레이션 파라미터 관계도&quot;&gt;&lt;/svg&gt;&lt;/div&gt;
-    &lt;p class=&quot;note&quot; style=&quot;margin-top:6px&quot;&gt;결과 지표는 보고서(기본, 쉬운 버전), 시뮬레이터 탭, Step 6 구성 비교(성현)에 쓰인다.&lt;/p&gt;
+    
   &lt;/section&gt;
 
   &lt;section class=&quot;tbl&quot;&gt;
-    &lt;h2&gt;2. 지금 쓰는 값과 남은 데이터&lt;/h2&gt;
-    &lt;p class=&quot;note&quot;&gt;영향 열은 그 값 하나만 바꿔 다시 계산한 결과다. 따로 적지 않은 값은 기준 지점(북위 38°, 동경 127°), 띠 모델, 중경사 44° 구성의 평균 재방문이며 현재 값은 25.4분이다.&lt;/p&gt;
-    &lt;label class=&quot;filter&quot;&gt;자료를 준 담당자별로 보기 &lt;select id=&quot;who&quot;&gt;
-      &lt;option value=&quot;&quot;&gt;전체&lt;/option&gt;
-      &lt;option&gt;민호&lt;/option&gt;&lt;option&gt;지훈&lt;/option&gt;&lt;option&gt;규연&lt;/option&gt;&lt;option&gt;성현&lt;/option&gt;
-    &lt;/select&gt;&lt;/label&gt;
+    &lt;h2&gt;2. Step별 값과 근거&lt;/h2&gt;
+    &lt;p class=&quot;note&quot;&gt;마지막 열은 그 값 하나만 바꿔 다시 계산한 결과다. 시간은 평균 재방문이며, &quot;격자 중앙값&quot;이라고 적지 않은 값은 북위 38°, 동경 127° 한 지점에서 계산하였다. Step 6 효용은 44° 구성의 격자 중앙값이다.&lt;/p&gt;
     &lt;div class=&quot;scroll&quot;&gt;&lt;table id=&quot;tbl&quot;&gt;
-      &lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;width:120px&quot;&gt;파라미터&lt;/th&gt;&lt;th style=&quot;width:150px&quot;&gt;지금 쓰는 값&lt;/th&gt;&lt;th style=&quot;width:190px&quot;&gt;근거 &lt;span class=&quot;src&quot;&gt;(구분)&lt;/span&gt;&lt;/th&gt;&lt;th style=&quot;width:220px&quot;&gt;상태 &lt;span class=&quot;src&quot;&gt;(남은 값은 담당, 우선)&lt;/span&gt;&lt;/th&gt;&lt;th&gt;결과 영향&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;width:130px&quot;&gt;파라미터&lt;/th&gt;&lt;th style=&quot;width:190px&quot;&gt;값&lt;/th&gt;&lt;th&gt;근거&lt;/th&gt;&lt;th style=&quot;width:110px&quot;&gt;구분&lt;/th&gt;&lt;th style=&quot;width:330px&quot;&gt;결과에 미치는 영향&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
       &lt;tbody&gt;
-        &lt;tr class=&quot;grp&quot;&gt;&lt;td colspan=&quot;5&quot;&gt;궤도와 배치&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;고도 h&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;500 km (비교 350, 600)&lt;/td&gt;&lt;td&gt;세션 자료 예시 · Capella 대표 500 km · ICEYE 500-700 km &lt;span class=&quot;src&quot;&gt;(자료, 민호)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;확정&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;SSO 350 km 92.5분, 600 km 61.1분 (500 km 67.6분)&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;경사각 i&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;SSO 97.4°, 중경사 37-60°&lt;/td&gt;&lt;td&gt;SSO는 J2 식으로 계산, 중경사는 비교 변수 &lt;span class=&quot;src&quot;&gt;(계산, 가정)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;없음&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;핵심 변수. 한반도 89개 지점 중앙값 SSO 70.0분, 44° 25.5분&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;위성 수 t&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;40기&lt;/td&gt;&lt;td&gt;국방 초소형위성 사업 목표 &lt;span class=&quot;src&quot;&gt;(자료)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;없음&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;40° 기준 16→24기 1기당 5.0분, 40→48기 1기당 1.1분 단축&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;궤도면 수 p&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;8개 (비교 4, 5, 10, 20)&lt;/td&gt;&lt;td&gt;가정&lt;/td&gt;&lt;td&gt;없음&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;평균은 2분 안쪽 변화. 최대 공백은 40°에서 68.2-395.5분&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;위상 계수 f&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;1 (비교 0부터 p−1)&lt;/td&gt;&lt;td&gt;가정&lt;/td&gt;&lt;td&gt;없음&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;SSO 8면 f = 2에서 7일간 촬영 0회&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr class=&quot;grp&quot;&gt;&lt;td colspan=&quot;5&quot;&gt;촬영 조건&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;입사각 범위&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;30-50° (1,800 MHz Gen5급 가정)&lt;/td&gt;&lt;td&gt;ICEYE Gen5가 해상도를 공개한 범위 (30° 16.7 cm · 50° 10.9 cm) &lt;span class=&quot;src&quot;&gt;(공식, 지훈 · 규연)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;확정&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;주 결과&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;최대 입사각 민감도&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;45° · 34.27°&lt;/td&gt;&lt;td&gt;ICEYE 상용 API 10-45° &lt;span class=&quot;src&quot;&gt;(공식)&lt;/span&gt; · X2 안테나 1.28 m² 면적 경계 &lt;span class=&quot;src&quot;&gt;(계산, 규연)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;확정&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;44° 격자 중앙값 45° 38.0분 · 34.27° 150.4분 (50° 25.5분)&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;50° 안테나 조건&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;2.79 m² 필요 (500 km)&lt;/td&gt;&lt;td&gt;규연 계산 · Capella 반사판 약 8 m²가 이 조건을 넘음 &lt;span class=&quot;src&quot;&gt;(계산, 민호 제원표)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;확정&lt;/td&gt;&lt;td&gt;30-50° 근거 보강&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;좌우 관측&lt;/td&gt;&lt;td&gt;좌우 모두 가능 · 한 번에 한쪽&lt;/td&gt;&lt;td&gt;ICEYE API lookSide LEFT, RIGHT, ANY &lt;span class=&quot;src&quot;&gt;(공식, 규연)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;확정&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;한쪽만이면 44° 38.8분 (기준 지점)&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;앞뒤 허용 거리&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;40 km (하한 35 km)&lt;/td&gt;&lt;td&gt;스포트라이트 조향 범위 가정&lt;/td&gt;&lt;td&gt;필요 없음&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;20-80 km에서 25.4분 그대로&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;접근폭 W&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;400 km&lt;/td&gt;&lt;td&gt;ICEYE Gen4 관측 범위 &lt;span class=&quot;src&quot;&gt;(공개 사양)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;필요 없음 (단순 모델 비교용)&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;단순 모델 SSO 200 km 180.0분, 1,000 km 36.0분&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr class=&quot;grp&quot;&gt;&lt;td colspan=&quot;5&quot;&gt;평가&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;평가 지점&lt;/td&gt;&lt;td&gt;한반도 격자 89개, 도시 10곳&lt;/td&gt;&lt;td&gt;0.5° 격자와 Natural Earth 국경 &lt;span class=&quot;src&quot;&gt;(자료)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;없음&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;최적 경사각: 기준 지점 한 곳 42°, 한반도 격자 44°&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;기간과 간격&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;7일, 10초&lt;/td&gt;&lt;td&gt;가정. 지상궤적 반복 약 5일보다 길게&lt;/td&gt;&lt;td&gt;없음&lt;/td&gt;&lt;td&gt;최대 공백은 경향으로 해석&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;물리 상수&lt;/td&gt;&lt;td&gt;μ, R&lt;sub&gt;E&lt;/sub&gt;, J2, ω&lt;sub&gt;E&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;표준값, Vallado &lt;span class=&quot;src&quot;&gt;(표준값)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;없음&lt;/td&gt;&lt;td&gt;바꾸지 않음&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr class=&quot;grp&quot;&gt;&lt;td colspan=&quot;5&quot;&gt;Step 6 감시 효용&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;노출 시간 T&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;5-240분 곡선&lt;/td&gt;&lt;td&gt;공개 실측 자료 없음 · 특정 값 가정 없이 곡선 제시 &lt;span class=&quot;src&quot;&gt;(결정)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;확정&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;44° 관측 확률 30분 73.5 %, 60분 96.7 % (격자 중앙값)&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;비교 지표&lt;/td&gt;&lt;td&gt;관측 확률 P&lt;sub&gt;obs&lt;/sub&gt;(T)&lt;/td&gt;&lt;td&gt;공백 분포를 그대로 반영 &lt;span class=&quot;src&quot;&gt;(결정)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;확정&lt;/td&gt;&lt;td&gt;효용 U = P&lt;sub&gt;obs&lt;/sub&gt;(T) × P&lt;sub&gt;id&lt;/sub&gt;&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;판독 수준별 필요 해상도&lt;/td&gt;&lt;td&gt;탐지 2.5 · 인식 1.2 · 식별 0.4 m (민감도 0.2 m)&lt;/td&gt;&lt;td&gt;Radar NIIRS 3 · 5 · 7등급 &lt;span class=&quot;src&quot;&gt;(공개 자료, 성현)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;확정&lt;/td&gt;&lt;td&gt;P&lt;sub&gt;id&lt;/sub&gt; = 만족 1, 미만 0&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;구성 A · C&lt;/td&gt;&lt;td&gt;A 대형 5기 (0.3 m) · C 대형 2 + 초소형 25&lt;/td&gt;&lt;td&gt;예산 1조 4,223억 원 기준 &lt;span class=&quot;src&quot;&gt;(공개 자료, 성현) · 배분과 A 해상도는 가정&lt;/span&gt;&lt;/td&gt;&lt;td&gt;확정&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;효용 30분: 탐지·인식 B 73.5 · C 50.3 · A 15.0 % / 식별 A 15.0 · C 6.9 · B 0 %&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr class=&quot;grp&quot;&gt;&lt;td colspan=&quot;5&quot;&gt;검증과 보고용&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;손계산 대조&lt;/td&gt;&lt;td&gt;SSO 93.4분 (시뮬 90.0분, −3.6 %)&lt;/td&gt;&lt;td&gt;세션 자료 식으로 직접 계산 &lt;span class=&quot;src&quot;&gt;(계산)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;완료 (40° 손계산은 제외)&lt;/td&gt;&lt;td&gt;코드 검증&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;벤치마크 궤도&lt;/td&gt;&lt;td&gt;고도 · 입사각 · 안테나 · 대역폭&lt;/td&gt;&lt;td&gt;ICEYE · Capella · Umbra 공개 제원 &lt;span class=&quot;src&quot;&gt;(공식, 민호)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;경사각만 선택 (민호, 3)&lt;/td&gt;&lt;td&gt;44° 결론과 실제 운용 궤도 비교&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr class=&quot;grp&quot;&gt;&lt;td colspan=&quot;5&quot;&gt;Step 4 · 해상도와 촬영 조건&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;입사각 범위&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;30-50°&lt;/td&gt;&lt;td&gt;ICEYE Gen5가 해상도를 공개한 범위. 30°에서 16.7 cm, 50°에서 10.9 cm&lt;/td&gt;&lt;td class=&quot;src&quot;&gt;공개 사양&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;주 결과에 쓴 조건&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;최대 입사각 민감도&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;45°, 34.27°&lt;/td&gt;&lt;td&gt;45°는 ICEYE 상용 API 상한. 34.27°는 ICEYE X2 안테나 1.28 m²의 면적 조건&lt;/td&gt;&lt;td class=&quot;src&quot;&gt;공개 사양, 계산&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;44° 격자 중앙값 25.5분이 45°에서 38.0분, 34.27°에서 150.4분으로 증가&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;50°에 필요한 안테나&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;2.79 m² 이상&lt;/td&gt;&lt;td&gt;최소 안테나 면적 식, 고도 500 km. Capella 반사판은 약 8 m²&lt;/td&gt;&lt;td class=&quot;src&quot;&gt;계산, 공개 사양&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;30-50°를 쓸 수 있다는 근거&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;좌우 관측&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;양쪽 가능, 한 번에 한쪽&lt;/td&gt;&lt;td&gt;ICEYE API의 촬영 방향 LEFT, RIGHT, ANY&lt;/td&gt;&lt;td class=&quot;src&quot;&gt;공개 사양&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;한쪽만 보면 25.4분이 38.8분으로 증가&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr class=&quot;grp&quot;&gt;&lt;td colspan=&quot;5&quot;&gt;Step 5 · 궤도와 재방문&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;고도&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;500 km&lt;/td&gt;&lt;td&gt;세션 자료 예시. Capella 대표 고도 500 km, ICEYE 500-700 km&lt;/td&gt;&lt;td class=&quot;src&quot;&gt;자료, 공개 사양&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;SSO 350 km 92.5분, 500 km 67.6분, 600 km 61.1분&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;경사각&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;SSO 97.4°, 중경사 37-60°&lt;/td&gt;&lt;td&gt;SSO는 J2 식으로 계산, 중경사는 비교하려고 바꾼 값&lt;/td&gt;&lt;td class=&quot;src&quot;&gt;계산, 가정&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;격자 중앙값 SSO 70.0분, 44° 25.5분&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;위성 수&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;40기&lt;/td&gt;&lt;td&gt;초소형위성체계 사업 목표&lt;/td&gt;&lt;td class=&quot;src&quot;&gt;자료&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;40° 기준 16→24기는 1기당 5.0분, 40→48기는 1.1분 단축&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;궤도면 수&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;8개&lt;/td&gt;&lt;td&gt;한 면에 5기씩 고르게 배치&lt;/td&gt;&lt;td class=&quot;src&quot;&gt;가정&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;평균은 2분 안쪽 변화, 40° 최대 공백은 68.2-395.5분&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;위상 계수&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;1&lt;/td&gt;&lt;td&gt;이웃 면의 위성을 9°씩 엇갈리게 배치&lt;/td&gt;&lt;td class=&quot;src&quot;&gt;가정&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;SSO 8면에서 2로 두면 7일간 촬영 0회&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;앞뒤 허용 거리&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;40 km&lt;/td&gt;&lt;td&gt;스포트라이트 빔을 앞뒤로 돌리는 범위&lt;/td&gt;&lt;td class=&quot;src&quot;&gt;가정&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;20-80 km로 바꿔도 25.4분 그대로&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;접근폭&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;400 km&lt;/td&gt;&lt;td&gt;ICEYE Gen4 관측 범위. 단순 모델에만 사용&lt;/td&gt;&lt;td class=&quot;src&quot;&gt;공개 사양&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;단순 모델 SSO 200 km 180.0분, 1,000 km 36.0분&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;평가 지점&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;한반도 격자 89개, 도시 10곳&lt;/td&gt;&lt;td&gt;0.5° 간격 격자와 Natural Earth 국경&lt;/td&gt;&lt;td class=&quot;src&quot;&gt;자료&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;최적 경사각이 한 지점 42°, 한반도 전체 44°&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;기간과 간격&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;7일, 10초&lt;/td&gt;&lt;td&gt;지상궤적이 반복되는 약 5일보다 길게 설정&lt;/td&gt;&lt;td class=&quot;src&quot;&gt;가정&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;최대 공백은 경향으로 해석&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;손계산 검산&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;93.4분&lt;/td&gt;&lt;td&gt;단순 모델 SSO를 세션 자료 식으로 계산&lt;/td&gt;&lt;td class=&quot;src&quot;&gt;계산&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;시뮬레이션 90.0분, 차이 −3.6 %&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr class=&quot;grp&quot;&gt;&lt;td colspan=&quot;5&quot;&gt;Step 6 · 감시 효용&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;노출 시간&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;5-240분&lt;/td&gt;&lt;td&gt;공개 실측값이 없어 한 값을 정하지 않고 곡선으로 제시&lt;/td&gt;&lt;td class=&quot;src&quot;&gt;가정&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;44° 관측 확률 30분 73.5 %, 60분 96.7 %&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;필요 해상도&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;탐지 2.5 m, 인식 1.2 m, 식별 0.4 m&lt;/td&gt;&lt;td&gt;Radar NIIRS 3, 5, 7등급. 식별은 0.2 m도 함께 계산&lt;/td&gt;&lt;td class=&quot;src&quot;&gt;공개 자료&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;0.2 m로 두면 세 구성 모두 식별 효용 0&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;구성 A 대형&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;5기, 0.3 m&lt;/td&gt;&lt;td&gt;예산 1조 4,223억 원을 기당 약 2,500억 원으로 나눈 값. 해상도는 가정&lt;/td&gt;&lt;td class=&quot;src&quot;&gt;공개 자료, 가정&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;30분 노출 효용: 탐지·인식 15.0 %, 식별 15.0 %&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;구성 B 초소형&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;40기, 0.5 m&lt;/td&gt;&lt;td&gt;초소형위성체계 사업 목표&lt;/td&gt;&lt;td class=&quot;src&quot;&gt;자료&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;30분 노출 효용: 탐지·인식 73.5 %, 식별 0 %&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;구성 C 혼합&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;대형 2기 + 초소형 25기&lt;/td&gt;&lt;td&gt;같은 예산 안에서 나눈 값. 배분은 가정&lt;/td&gt;&lt;td class=&quot;src&quot;&gt;공개 자료, 가정&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;30분 노출 효용: 탐지·인식 50.3 %, 식별 6.9 %&lt;/td&gt;&lt;/tr&gt;
       &lt;/tbody&gt;
     &lt;/table&gt;&lt;/div&gt;
-    &lt;p class=&quot;foot&quot;&gt;남은 값은 민호의 선택 항목(벤치마크 경사각)뿐이다. Step 6 결과는 결과보고서 3.9절과 docs/step5-parameter-status.pdf 5절에 있다. 가상 군집 시뮬레이션이며 실제 군 체계 성능이 아님. 공개 자료만 사용.&lt;/p&gt;
+    &lt;p class=&quot;foot&quot;&gt;가상 군집 시뮬레이션이며 실제 군 체계 성능이 아님. 공개 자료만 사용.&lt;/p&gt;
   &lt;/section&gt;
 
-  &lt;section class=&quot;how&quot;&gt;
-    &lt;h2&gt;3. 반영 현황&lt;/h2&gt;
-    &lt;ol class=&quot;plain&quot;&gt;
-      &lt;li&gt;네 사람(민호, 규연, 지훈, 성현)의 답변을 모두 반영하였다. 남은 것은 민호의 선택 항목인 ICEYE · Capella 궤도 경사각뿐이다.&lt;/li&gt;
-      &lt;li&gt;Step 6 감시 효용: 30분 노출 기준 탐지 · 인식은 B 초소형 73.5 % · C 혼합 50.3 % · A 대형 15.0 %, 식별(0.4 m)은 A 15.0 % · C 6.9 % · B 0 %.&lt;/li&gt;
-    &lt;/ol&gt;
-    &lt;h3&gt;확정되어 더 받지 않는 값&lt;/h3&gt;
-    &lt;ul class=&quot;plain&quot;&gt;
-      &lt;li&gt;입사각 30-50° (ICEYE Gen5 공개 성능 범위) · 민감도 45°, 34.27° (규연, 지훈)&lt;/li&gt;
-      &lt;li&gt;좌우 관측 가능 (ICEYE API, 규연) · 고도 500 km (민호 자료)&lt;/li&gt;
-      &lt;li&gt;노출 시간 T: 특정 값 없이 5-240분 곡선으로 제시&lt;/li&gt;
-      &lt;li&gt;판독 수준별 필요 해상도 탐지 2.5 · 인식 1.2 · 식별 0.4 m (Radar NIIRS) · 구성 A 대형 5기 · C 대형 2 + 초소형 25 (예산 1조 4,223억 원 기준, 성현)&lt;/li&gt;
-      &lt;li&gt;제외: 40° 손계산 · 접근폭 400 km 정의 · 스포트라이트 각도 Δθ · 표적 유형 분류(판독 수준으로 대체)&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/section&gt;
+  
 &lt;/div&gt;
 
 &lt;script&gt;
@@ -348,7 +325,7 @@ function arrow(pts, label, lx, ly) {
 
 // ---------- 입력 ----------
 const gOrb = group(C1, 30, &quot;궤도와 배치&quot;, [
-  [&quot;고도 h&quot;, &quot;500 km&quot;, &quot;세션 자료 · Capella 500 km (민호)&quot;, &quot;&quot;],
+  [&quot;고도 h&quot;, &quot;500 km&quot;, &quot;세션 자료 · Capella 대표 고도&quot;, &quot;&quot;],
   [&quot;경사각 i&quot;, &quot;SSO 97.4°, 37-60°&quot;, &quot;비교 변수, SSO는 계산&quot;, &quot;&quot;],
   [&quot;위성 수 t&quot;, &quot;40기&quot;, &quot;사업 목표&quot;, &quot;&quot;],
   [&quot;궤도면 수 p&quot;, &quot;8개&quot;, &quot;가정&quot;, &quot;&quot;],
@@ -357,7 +334,7 @@ const gOrb = group(C1, 30, &quot;궤도와 배치&quot;, [
 const gImg = group(C1, gOrb.y + gOrb.h + 18, &quot;촬영 조건&quot;, [
   [&quot;최소 입사각&quot;, &quot;30°&quot;, &quot;Gen5 공개 성능 범위 하한&quot;, &quot;&quot;],
   [&quot;최대 입사각&quot;, &quot;50°&quot;, &quot;Gen5 공개 성능 · 민감도 45°, 34.27°&quot;, &quot;&quot;],
-  [&quot;좌우 관측&quot;, &quot;양쪽&quot;, &quot;ICEYE API 확인 (규연)&quot;, &quot;&quot;],
+  [&quot;좌우 관측&quot;, &quot;양쪽&quot;, &quot;ICEYE API 공개 문서&quot;, &quot;&quot;],
   [&quot;앞뒤 허용 거리&quot;, &quot;40 km&quot;, &quot;가정, 결과 영향 없음&quot;, &quot;&quot;],
   [&quot;접근폭 W&quot;, &quot;400 km&quot;, &quot;ICEYE Gen4, 단순 모델만&quot;, &quot;&quot;],
 ]);
@@ -367,8 +344,8 @@ const gEva = group(C1, gImg.y + gImg.h + 18, &quot;평가 지점과 기간&quot;
 ]);
 const gT = group(C1, gEva.y + gEva.h + 18, &quot;Step 6 입력&quot;, [
   [&quot;노출 시간 T&quot;, &quot;5-240분 곡선&quot;, &quot;특정 값 가정 없이 곡선 제시&quot;, &quot;&quot;],
-  [&quot;필요 해상도&quot;, &quot;2.5 · 1.2 · 0.4 m&quot;, &quot;Radar NIIRS (성현)&quot;, &quot;&quot;],
-  [&quot;구성 A · C&quot;, &quot;대형 5 · 대형 2 + 초소형 25&quot;, &quot;예산 1조 4,223억 (성현)&quot;, &quot;&quot;],
+  [&quot;필요 해상도&quot;, &quot;2.5 · 1.2 · 0.4 m&quot;, &quot;Radar NIIRS&quot;, &quot;&quot;],
+  [&quot;구성 A · C&quot;, &quot;대형 5 · 대형 2 + 초소형 25&quot;, &quot;예산 1조 4,223억 원 기준&quot;, &quot;&quot;],
 ]);
 
 // ---------- 계산 ----------
@@ -424,20 +401,7 @@ txt(C2.x + C2.w / 2, bBand.y + bBand.h + 18, &quot;고도 h도 함께 쓰임&quo
 const bottom = gT.y + gT.h + 10;
 svg.setAttribute(&quot;viewBox&quot;, `0 0 1300 ${bottom}`);
 &lt;/script&gt;
-&lt;script&gt;
-// 담당자별로 표 행 거르기: 근거 열이나 상태 열에 이름이 있는 행만 보임
-document.getElementById(&quot;who&quot;).addEventListener(&quot;change&quot;, e =&gt; {
-  const q = e.target.value, rows = [...document.querySelectorAll(&quot;#tbl tbody tr&quot;)];
-  let grp = null, any = false;
-  const close = () =&gt; { if (grp) grp.style.display = any ? &quot;&quot; : &quot;none&quot;; };
-  rows.forEach(r =&gt; {
-    if (r.classList.contains(&quot;grp&quot;)) { close(); grp = r; any = false; return; }
-    const hit = !q || (r.children[2].textContent + r.children[3].textContent).includes(q);
-    r.style.display = hit ? &quot;&quot; : &quot;none&quot;; if (hit) any = true;
-  });
-  close();
-});
-&lt;/script&gt;
+
 &lt;/body&gt;
 &lt;/html&gt;
 "></iframe></div>
@@ -860,7 +824,7 @@ function recompute(after) {
     const c = RES.mid.cfg, m = c.model === "simple" ? `직하점 원 (접근폭 ${c.width} km, 표적 반경 ${c.width / 2} km 안이면 접근)` :
       `입사각 ${BASE.access.incidence_min_deg}-${BASE.access.incidence_max_deg}° 띠 (위성 옆 ${(RES.sso.gmin * Re).toFixed(0)}-${(RES.sso.gmax * Re).toFixed(0)} km, 앞뒤 ±${BASE.access.along_track_half_km} km 안이면 접근)`;
     const lv = $("level").selectedOptions[0].textContent;
-    const pre = c.preset === "B" ? "" : "구성 A · C는 임성현 정리(2026.12.01): 예산 1조 4,223억 원 기준, 대형 해상도 0.3 m와 C의 배분은 가정, 궤도면 배치는 연진 가정. ";
+    const pre = c.preset === "B" ? "" : "구성 A · C는 예산 1조 4,223억 원 기준이며 대형 해상도 0.3 m, C의 배분, 궤도면 배치는 가정. ";
     $("foot").textContent = `가정: 고도 ${c.alt} km 원궤도와 J2 영년 섭동, Walker ${walkerText(c)}, 판독 수준 ${lv} (Radar NIIRS), 접근 모델 ${m}, 시작 시각 그리니치 항성시 0°. ` + pre +
       "전력, 촬영 시간, 지상국 제약은 반영하지 않았음. 가상 군집 시뮬레이션이며 실제 군 체계 성능이 아님.";
     if (after) after();
